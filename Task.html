@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: white;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: left;
+        }
+
+        .main {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        /* Calculator */
+
+        .calculator {
+            width: 180px;
+            margin: auto;
+            border: 2px solid black;
+            padding: 5px;
+        }
+
+        #display {
+            width: 100%;
+            height: 30px;
+            font-size: 18px;
+            text-align: left;
+            margin-bottom: 3px;
+            box-sizing: border-box;
+        }
+
+        .calculator table {
+            width: 100%;
+            border-spacing: 2px;
+        }
+
+        .calculator button {
+            width: 100%;
+            height: 35px;
+            font-size: 16px;
+        }
+
+        .calculator .clear {
+            height: 25px;
+        }
+
+        /* Password Check */
+
+        .password input {
+            width: 250px;
+            padding: 8px;
+            margin: 3px;
+        }
+
+        .password button {
+            padding: 8px 20px;
+            margin: 5px;
+        }
+
+        /* Marksheet */
+
+        .marksheet input {
+            width: 250px;
+            padding: 7px;
+            margin: 3px;
+        }
+
+        .marksheet button {
+            padding: 8px 20px;
+            margin: 5px;
+        }
+
+        input::-webkit-inner-spin-button,
+        input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Stopwatch */
+
+        .time {
+            margin: 20px;
+        }
+
+        .time input {
+            width: 65px;
+            height: 30px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .watch button {
+            display: block;
+            width: 150px;
+            margin: 5px auto;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            height: 25px;
+            font-size: 15px;
+        }
+
+        /* To Do List */
+
+        .todo input {
+            padding: 7px;
+        }
+
+        .todo button {
+            padding: 7px;
+        }
+
+        #list {
+            text-align: left;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Calculator -->
+
+    <h1>Calculator</h1>
+
+    <div class="main">
+
+        <div class="calculator">
+
+            <input type="text" id="display" readonly>
+
+            <table>
+
+                <tr>
+                    <td colspan="4">
+                        <button class="clear" onclick="clearAll()">C</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><button onclick="show('7')">7</button></td>
+                    <td><button onclick="show('8')">8</button></td>
+                    <td><button onclick="show('9')">9</button></td>
+                    <td><button onclick="show('*')">*</button></td>
+                </tr>
+
+                <tr>
+                    <td><button onclick="show('4')">4</button></td>
+                    <td><button onclick="show('5')">5</button></td>
+                    <td><button onclick="show('6')">6</button></td>
+                    <td><button onclick="show('-')">-</button></td>
+                </tr>
+
+                <tr>
+                    <td><button onclick="show('1')">1</button></td>
+                    <td><button onclick="show('2')">2</button></td>
+                    <td><button onclick="show('3')">3</button></td>
+                    <td><button onclick="show('+')">+</button></td>
+                </tr>
+
+                <tr>
+                    <td><button onclick="show('0')">0</button></td>
+                    <td><button onclick="show('=')">=</button></td>
+                    <td><button onclick="show('/')">/</button></td>
+                    <td><button onclick="show('%')">%</button></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- Password Check -->
+
+    <h1>Password Check</h1>
+
+    <div class="main password">
+
+        <input type="text" id="pass1"
+        placeholder="Enter your PASSWORD">
+
+        <br>
+
+        <input type="text" id="pass2"
+        placeholder="Confirm PASSWORD">
+
+        <br>
+
+        <button onclick="checkPassword()">Submit</button>
+
+        <p id="passwordResult"></p>
+
+    </div>
+
+
+    <!-- Marksheet -->
+
+    <h1>Marksheet</h1>
+
+    <div class="main marksheet">
+
+        <input type="number" id="physics"
+        placeholder="Enter PHYSICAL Marks">
+
+        <br>
+
+        <input type="number" id="chemistry"
+        placeholder="Enter CHEMISTRY Marks">
+
+        <br>
+
+        <input type="number" id="english"
+        placeholder="Enter ENGLISH Marks">
+
+        <br>
+
+        <input type="number" id="urdu"
+        placeholder="Enter URDU Marks">
+
+        <br>
+
+        <input type="number" id="total"
+        placeholder="Enter TOTAL MARKS">
+
+        <br>
+
+        <button onclick="marksheet()">Submit</button>
+
+        <p id="result"></p>
+
+    </div>
+
+
+    <!-- Stopwatch -->
+
+    <h1>Stopwatch</h1>
+
+    <div class="main watch">
+
+        <div class="time">
+
+            <input type="text" id="hour" value="0" readonly>
+
+            <input type="text" id="minute" value="0" readonly>
+
+            <input type="text" id="second" value="0" readonly>
+
+            <input type="text" id="milli" value="0" readonly>
+
+        </div>
+
+        <button onclick="start()">Start</button>
+
+        <button onclick="pause()">Pause</button>
+
+        <button onclick="reset()">Reset</button>
+
+    </div>
+
+
+    <!-- To Do List -->
+
+    <h1>To-Do List</h1>
+
+    <div class="main todo">
+
+        <input type="text" id="todoInput"
+        placeholder="Enter your todo list">
+
+        <button onclick="addTodo()">add todo list</button>
+
+        <button onclick="deleteAll()">delete All item</button>
+
+        <ol id="list"></ol>
+
+    </div>
+
+
+    <script>
+
+        // Calculator
+
+        function show(value) {
+
+            var display = document.getElementById("display");
+
+            if (value == "=") {
+
+                try {
+
+                    display.value = eval(display.value);
+
+                }
+
+                catch {
+
+                    display.value = "Error";
+
+                }
+
+            }
+
+            else {
+
+                display.value = display.value + value;
+
+            }
+
+        }
+
+        function clearAll() {
+
+            document.getElementById("display").value = "";
+
+        }
+
+
+        // Password Check
+
+        function checkPassword() {
+
+            var password1 = document.getElementById("pass1").value;
+
+            var password2 = document.getElementById("pass2").value;
+
+            if (password1 == password2 && password1 != "") {
+
+                document.getElementById("passwordResult").innerHTML = "Password Matched";
+
+            }
+
+            else {
+
+                document.getElementById("passwordResult").innerHTML = "Password Not Matched";
+
+            }
+
+        }
+
+
+        // Marksheet
+
+        function marksheet() {
+
+            var a = Number(document.getElementById("physics").value);
+
+            var b = Number(document.getElementById("chemistry").value);
+
+            var c = Number(document.getElementById("english").value);
+
+            var d = Number(document.getElementById("urdu").value);
+
+            var total = Number(document.getElementById("total").value);
+
+            var obtained = a + b + c + d;
+
+            var percentage = (obtained / total) * 100;
+
+            document.getElementById("result").innerHTML =
+            "Obtained Marks: " + obtained +
+            "<br>Percentage: " + percentage + "%";
+
+        }
+
+
+        // Stopwatch
+
+        var count = 0;
+
+        var timer;
+
+        function start() {
+
+            if (timer == null) {
+
+                timer = setInterval(function() {
+
+                    count++;
+
+                    var h = Math.floor(count / 360000);
+
+                    var m = Math.floor(count / 6000) % 60;
+
+                    var s = Math.floor(count / 100) % 60;
+
+                    var ms = count % 100;
+
+                    document.getElementById("hour").value = h;
+
+                    document.getElementById("minute").value = m;
+
+                    document.getElementById("second").value = s;
+
+                    document.getElementById("milli").value = ms;
+
+                }, 10);
+
+            }
+
+        }
+
+        function pause() {
+
+            clearInterval(timer);
+
+            timer = null;
+
+        }
+
+        function reset() {
+
+            clearInterval(timer);
+
+            timer = null;
+
+            count = 0;
+
+            document.getElementById("hour").value = 0;
+
+            document.getElementById("minute").value = 0;
+
+            document.getElementById("second").value = 0;
+
+            document.getElementById("milli").value = 0;
+
+        }
+
+
+        // To Do List
+
+        function addTodo() {
+
+            var input = document.getElementById("todoInput");
+
+            var value = input.value;
+
+            if (value == "") {
+
+                alert("Enter your todo list");
+
+            }
+
+            else {
+
+                var li = document.createElement("li");
+
+                li.innerHTML = value;
+
+                var deleteButton = document.createElement("button");
+
+                deleteButton.innerHTML = "Delete";
+
+                deleteButton.onclick = function() {
+
+                    li.remove();
+
+                };
+
+                var editButton = document.createElement("button");
+
+                editButton.innerHTML = "Edit";
+
+                editButton.onclick = function() {
+
+                    var newValue = prompt("Edit your todo");
+
+                    if (newValue != null && newValue != "") {
+
+                        li.firstChild.textContent = newValue;
+
+                    }
+
+                };
+
+                li.appendChild(deleteButton);
+
+                li.appendChild(editButton);
+
+                document.getElementById("list").appendChild(li);
+
+                input.value = "";
+
+            }
+
+        }
+
+        function deleteAll() {
+
+            document.getElementById("list").innerHTML = "";
+
+        }
+
+    </script>
+
+</body>
+</html>
